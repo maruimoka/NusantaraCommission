@@ -81,14 +81,14 @@ body{
 .search-bar{
     position: relative;
     width: 300px;
-    height: 40px;
+    height: 30px;
     align-items:right;
     align-items:top;
 }
 
 .search-bar input{
     width: 100%;
-    padding: 20px 30px 20px 60px; /* beri ruang kiri untuk icon */
+    padding: 20px 30px 20px 60px; 
     border: none;
     border-radius: 14px;
     background: #eee;
