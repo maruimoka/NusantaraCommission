@@ -108,7 +108,7 @@ card.innerHTML = `
     <div class="art-image">
     <img 
     src="${artwork.image_url}" 
-    alt="${artwork.title}">
+    alt="${artwork.title}"
     draggable="false">
     <div class="img-shield"></div>
     </div>
