@@ -5,7 +5,7 @@
 }
 
 body{
-    padding-top:90px;
+    padding-top: 64px; 
     font-family: Arial, sans-serif;
     background:#f5f5f5;
 }
@@ -20,25 +20,27 @@ body{
     width: 100%;
     justify-content:space-between;
     align-items:center;
-    padding: 15px 30px;
+    padding: 8px 30px;
+    height: 64px;
     background:white;
     box-shadow: 0 2px 10px rgba(0,0,0,.08);
 }
 
 /*logo*/
 .logo img {
-    width: 279px; 
+    width: 130px;
     height: 97px; 
     align-items:left;
+    display: block;
 }
 /* Tombol Contact Me & Newa */
 .nav-links{
     display:flex;
-    gap:50px;
+    gap:30px;
     list-style:none;
     align-items:top;
     padding:20px 0;
-    font-size:20px;
+    font-size:15px;
 }
 
 .nav-links a{
@@ -53,11 +55,11 @@ body{
 
 .nav-links1{
     display:flex;
-    gap:50px;
+    gap:30px;
     list-style:none;
     align-items:top;
     padding:20px 0;
-    font-size:20px;
+    font-size:15px;
 }
 
 .nav-links1 a{
@@ -78,8 +80,8 @@ body{
 /*search bar*/
 .search-bar{
     position: relative;
-    width: 396px;
-    height: 56px;
+    width: 300px;
+    height: 40px;
     align-items:right;
     align-items:top;
 }
@@ -88,9 +90,9 @@ body{
     width: 100%;
     padding: 20px 30px 20px 60px; /* beri ruang kiri untuk icon */
     border: none;
-    border-radius: 20px;
+    border-radius: 14px;
     background: #eee;
-    font-size: 20px;
+    font-size: 15px;
     box-sizing: border-box;
 }
 
@@ -104,8 +106,8 @@ body{
 
 .logout-btn{
 
-    width:81px;
-    height:76px;
+    width:44px;
+    height:44px;
 
     border:none;
 
@@ -125,7 +127,7 @@ body{
 
 .logout-btn i{
 
-    font-size:42px;
+    font-size:22px;
 
     color:#555;
 }
@@ -135,10 +137,10 @@ body{
     background:#ff3b3b;
     color:white;
     border:none;
-    padding:12px 35px;
+    padding:8px 22px;
     border-radius:8px;
     cursor:pointer;
-    font-size:20px;
+    font-size:15px;
     opacity: 50%;
     transition: opacity 0.3s;
 }
@@ -166,18 +168,18 @@ body{
 
     border-radius:30px;
 
-    padding:10px 15px;
+    padding:5px 12px;
 }
 
 .profile-dropdown{
 
     position:absolute;
 
-    margin-top:30px;
+    margin-top:10px;
 
      margin-right:30px;
 
-    top:55px;
+    top:40px;
 
     right:0;
 
