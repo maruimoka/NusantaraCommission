@@ -125,9 +125,10 @@ card.innerHTML = `
 
     <div class="card-content">
 
-        <span class="tag ${artwork.category}">
-        ${artwork.category.toUpperCase()}
-        </span>
+       <span class="tag ${artwork.category}">
+       ${artwork.category.toUpperCase()}
+       </span>
+       ${artwork.is_mature ? '<span class="tag r18">R18</span>' : ''}
 
         <h3>${artwork.title}</h3>
 
@@ -295,53 +296,69 @@ async function loadLike(
 
 function openPreview(artwork){
 
-    previewModal.style.display="flex";
+    previewModal.style.display = "flex";
 
-    modalImage.src=
-        artwork.image_url;
+    // Gambar (sembunyikan dulu sampai selesai dimuat)
+    modalImage.style.visibility = "hidden";
+    modalImage.onload = () => {
+        modalImage.style.visibility = "visible";
+    };
+    modalImage.src = artwork.image_url;
 
-    modalTitle.textContent=
-        artwork.title;
+    modalTitle.textContent = artwork.title;
 
-    modalDescription.textContent=
-        artwork.description;
+    // DESKRIPSI: sembunyikan kalau kosong
+    const descBox = document.getElementById("descriptionBox");
+    const desc = (artwork.description || "").trim();
 
-    modalArtist.textContent=
-        artwork.artist_profiles.display_name;
+    if (desc) {
+        descBox.style.display = "block";
+        modalDescription.textContent = desc;
+    } else {
+        descBox.style.display = "none";
+    }
 
-    modalArtistAvatar.src=
-        artwork.artist_profiles.profile_image;
+    // ARTIST (aman kalau artist_profiles null)
+    const artist = artwork.artist_profiles;
 
-    if(artwork.category==="commission"){
+    modalArtist.textContent = artist?.display_name || "Unknown Artist";
+    modalArtistAvatar.src = artist?.profile_image || "asset/default-profile.png";
 
-        modalPrice.style.display="block";
+    modalArtist.onclick = (e) => {
+        e.preventDefault();
+        if (artist?.id) {
+            window.location.href = `profile-follow.html?id=${artist.id}`;
+        }
+    };
 
-        modalPrice.textContent=
+    // HARGA
+    if (artwork.category === "commission") {
+        modalPrice.style.display = "block";
+        modalPrice.textContent =
             `Rp ${Number(artwork.price).toLocaleString("id-ID")}`;
-
+    } else {
+        modalPrice.style.display = "none";
     }
 
-    else{
+    // TAG: commission dan R18
+    const modalTags = document.getElementById("modalTags");
+    modalTags.innerHTML = "";
 
-        modalPrice.style.display="none";
-
+    if (artwork.category === "commission") {
+        modalTags.innerHTML += `<span class="tag commission">COMMISSION</span>`;
     }
 
-modalArtist.onclick = () => {
-window.location.href =
-`profile-follow.html?id=${artwork.artist_profiles.id}`;
+    if (artwork.is_mature) {
+        modalTags.innerHTML += `<span class="tag r18">R18</span>`;
+    }
 
-}
+    // TOMBOL ORDER
     const orderBtn = document.getElementById("orderBtn");
 
-orderBtn.onclick = () => {
-     console.log("Order diklik!");
-    setSelectedArtwork(artwork);
-
-    openOrderForm();
-
-};
-
+    orderBtn.onclick = () => {
+        setSelectedArtwork(artwork);
+        openOrderForm();
+    };
 }
 
 // HERO BANNER
