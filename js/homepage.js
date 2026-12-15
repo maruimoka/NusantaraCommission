@@ -22,6 +22,16 @@ document.getElementById("modalArtist");
 const modalArtistAvatar =
 document.getElementById("modalArtistAvatar");
 
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('contextmenu', e => {
+  if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
+    e.preventDefault(); }
+});
+
+document.addEventListener('dragstart', e => {
+  if (e.target.tagName === 'IMG') e.preventDefault();
+});
+
 const searchInput = document.querySelector(".search-bar input");
 let allArtworks = [];
 let canViewMature = false;
