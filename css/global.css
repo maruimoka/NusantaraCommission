@@ -1,3 +1,7 @@
+html{
+    zoom: 0.85;
+}
+
 .artist-info{
     display:flex;
     align-items:center;
