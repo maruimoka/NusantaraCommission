@@ -96,7 +96,7 @@ allArtworks.forEach(renderCard);
 
 }
 
-// =========================
+
 // RENDER CARD
 
 function renderCard(artwork) {
