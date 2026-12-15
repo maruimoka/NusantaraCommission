@@ -14,6 +14,43 @@
     z-index:10002;
 }
 
+.modal-tags{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 40px;      /* jarak ke Description */
+    padding-bottom: 0;     /* hapus padding lama */
+}
+
+.modal-tags:empty{
+    display: none;
+}
+
+.modal-tags .tag,
+.card-content .tag.r18{
+    display: inline-block;
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.modal-tags .tag.commission{
+    background: #7df0bb;
+}
+
+.tag.r18{
+    background: #ff3131;
+    color: white;
+}
+
+.card-content .tag{
+    margin-right: 6px;
+}
+
 .modal-content{
     width:500px;
 
@@ -239,9 +276,13 @@
    DESCRIPTION
 =========================== */
 
+.description-box{
+    margin-top: 10px;
+}
+
 .description-box h3{
     font-size: 24px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .description-box p{
