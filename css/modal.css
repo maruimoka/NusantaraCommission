@@ -163,9 +163,11 @@
 }
 
 #previewModal .modal-content{
-    width: 1000px;
-    max-width: 90%;
-    padding: 35px;
+    width: fit-content;     
+    max-width: 95vw;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 60px 35px 35px; 
     border-radius: 30px;
 }
 
@@ -180,17 +182,23 @@
 =========================== */
 
 .modal-left{
-    flex: 1;
+    flex: 0 0 auto;
+}
+
+.modal-img-wrap{
+    position: relative;
+    display: inline-block;
+    line-height: 0;
 }
 
 .modal-artwork{
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-
-    border-radius: 25px;
-
     display: block;
+    width: auto;
+    height: auto;
+    max-width: min(600px, 85vw);
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 25px;
 }
 
 /* ===========================
@@ -198,8 +206,7 @@
 =========================== */
 
 .modal-right{
-    flex: 0.8;
-
+    flex: 0 0 340px;   /* lebar tetap untuk judul, artist, deskripsi */
     display: flex;
     flex-direction: column;
 }
