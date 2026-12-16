@@ -59,6 +59,16 @@ document.getElementById("editPrice");
 const priceLabel =
 document.getElementById("priceLabel");
 
+document.addEventListener("contextmenu", (e) => {
+    if (e.target.closest("img, video, .img-shield")) {
+        e.preventDefault();
+    }
+});
+
+document.addEventListener("dragstart", (e) => {
+    if (e.target.tagName === "IMG") e.preventDefault();
+});
+
 const deleteBtn = document.querySelector(".delete-btn");
 
 let currentProfile = null;
