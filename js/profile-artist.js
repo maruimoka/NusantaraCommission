@@ -454,28 +454,17 @@ window.addEventListener("click", function (e) {
 gallerySection.style.display = "none";
 
 commissionTab.onclick = function () {
-
-    commissionSection.style.display = "block"; 
-
+    commissionSection.style.display = "block";
     gallerySection.style.display = "none";
-
     commissionTab.classList.add("active");
-
     galleryTab.classList.remove("active");
-
 };
 
-
 galleryTab.onclick = function () {
-
     commissionSection.style.display = "none";
-
-    gallerySection.style.display = "block";  
-
+    gallerySection.style.display = "block";
     galleryTab.classList.add("active");
-
     commissionTab.classList.remove("active");
-
 };
 
 // =========================
