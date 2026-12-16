@@ -332,67 +332,55 @@ async function loadArtwork() {
 // RENDER CARD
 // =========================
 
+// Escape teks supaya aman dari HTML injection
+function esc(text){
+    const d = document.createElement("div");
+    d.textContent = text ?? "";
+    return d.innerHTML;
+}
+
 function renderCards(data, container, type) {
 
     container.innerHTML = "";
 
     if (!data.length) {
-
         container.innerHTML = `
             <div class="empty-card">
-
                 <h3>No ${type} Yet</h3>
-
-            </div>
-        `;
-
+            </div>`;
         return;
-
     }
 
     data.forEach(item => {
 
-        const card =
-            document.createElement("div");
-
+        const card = document.createElement("div");
         card.className = "card";
 
         card.innerHTML = `
-    <div class="art-image">
-        <img
-            src="${item.image_url}"
-            alt="${item.title}">
-    </div>
+            <div class="art-image">
+                <img src="${item.image_url}"
+                     alt="${esc(item.title)}"
+                     draggable="false">
+            </div>
 
-    <div class="card-content">
+            <div class="card-content">
+                <span class="tag ${item.category}">
+                    ${item.category.toUpperCase()}
+                </span>
+                ${item.is_mature ? '<span class="tag r18">R18</span>' : ''}
 
-        <span class="tag ${item.category}">
-            ${item.category.toUpperCase()}
-        </span>
+                <h3>${esc(item.title)}</h3>
 
-        <h3>${item.title}</h3>
+                ${item.category === "commission"
+                    ? `<p class="price">Rp ${Number(item.price).toLocaleString("id-ID")}</p>`
+                    : ""}
+            </div>
+        `;
 
-        ${
-            item.category === "commission"
-                ? `<p class="price">Rp ${Number(item.price).toLocaleString("id-ID")}</p>`
-                : ""
-        }
-
-    </div>
-`;
-
-        card.onclick = () => {
-
-            openPreview(item);
-
-        };
-
+        card.onclick = () => openPreview(item);
         container.appendChild(card);
-
     });
-
 }
-
 
 // =========================
 // PREVIEW MODAL
@@ -402,23 +390,42 @@ function openPreview(item){
 
     selectedArtwork = item;
 
-    document.getElementById("modalImage").src =
-        item.image_url;
+    const img = document.getElementById("modalImage");
+    img.style.visibility = "hidden";
+    img.onload = () => { img.style.visibility = "visible"; };
+    img.src = item.image_url;
 
-    document.getElementById("modalTitle").textContent =
-        item.title;
+    document.getElementById("modalTitle").textContent = item.title;
 
-    document.getElementById("modalPrice").textContent =
-        item.price ?? "-";
+    // Harga hanya untuk commission
+    const priceEl = document.getElementById("modalPrice");
+    if (item.category === "commission" && item.price != null) {
+        priceEl.style.display = "block";
+        priceEl.textContent =
+            `Rp ${Number(item.price).toLocaleString("id-ID")}`;
+    } else {
+        priceEl.style.display = "none";
+    }
 
-    document.getElementById("modalDescription").textContent =
-        item.description ?? "";
+    // Tag
+    const tags = document.getElementById("modalTags");
+    tags.innerHTML = "";
+    if (item.category === "commission") {
+        tags.innerHTML += `<span class="tag commission">COMMISSION</span>`;
+    }
+    if (item.is_mature) {
+        tags.innerHTML += `<span class="tag r18">R18</span>`;
+    }
 
-    document.getElementById("editMature").checked =
-        selectedArtwork.is_mature;
+    // Deskripsi: sembunyikan kalau kosong
+    const descEl = document.getElementById("modalDescription");
+    const desc = (item.description || "").trim();
+    descEl.style.display = desc ? "block" : "none";
+    descEl.textContent = desc;
+
+    document.getElementById("editMature").checked = !!item.is_mature;
 
     previewModal.style.display = "flex";
-
 }
 
 
@@ -448,7 +455,7 @@ gallerySection.style.display = "none";
 
 commissionTab.onclick = function () {
 
-    commissionSection.style.display = "grid";
+    commissionSection.style.display = "block"; 
 
     gallerySection.style.display = "none";
 
@@ -463,7 +470,7 @@ galleryTab.onclick = function () {
 
     commissionSection.style.display = "none";
 
-    gallerySection.style.display = "grid";
+    gallerySection.style.display = "block";  
 
     galleryTab.classList.add("active");
 
