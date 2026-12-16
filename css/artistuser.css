@@ -485,3 +485,69 @@
 
 .preview-right #modalPrice{ font-size: 24px; margin: 6px 0 16px; }
 .preview-right #modalTitle{ font-size: 28px; }
+
+
+
+/* ===== GRID GALERI (kolom, ikut ukuran gambar) ===== */
+.grid{
+    display: block;
+    width: 90%;
+    margin: 0 auto 40px;
+    column-width: 280px;
+    column-gap: 30px;
+}
+
+/* ===== MODAL PREVIEW ===== */
+#previewModal .modal-content{
+    width: fit-content;
+    max-width: 95vw;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 60px 35px 35px;
+    border-radius: 30px;
+}
+
+#previewModal .preview-layout{
+    display: flex;
+    flex-direction: row;
+    gap: 35px;
+    align-items: flex-start;
+}
+
+#previewModal .preview-left{
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+}
+
+#previewModal .preview-image{
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(600px, 85vw);
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 25px;
+}
+
+#previewModal .preview-right{
+    flex: 0 0 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#previewModal .preview-right #modalTitle{ font-size: 28px; }
+#previewModal .preview-right #modalPrice{ font-size: 24px; margin: 6px 0 16px; }
+
+#previewModal .modal-tags{ margin: 0 0 24px; }
+
+#previewModal .preview-button{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+#previewModal .edit-btn{ flex: 1; height: 48px; font-size: 16px; }
+#previewModal .delete-btn{ width: 48px; height: 48px; }
+
