@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/gallery.css">
     <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/order.css">
@@ -36,8 +37,8 @@
             <button id="logoutBtn" class="logout-btn">
                <i class="fa-solid fa-arrow-right-from-bracket"></i>
             </button>
-
         </div>
+      </nav>  
     </header>
 
 <!-- Logout Modal -->
@@ -284,57 +285,31 @@ class="grid">
 
 <!-- MODAL COMMISSION DETAIL -->
 <div id="previewModal" class="modal">
+  <div class="modal-content preview-modal">
 
-    <div class="modal-content preview-modal">
+    <span id="closePreview" class="close-btn">&times;</span>
 
-        <span id="closePreview" class="close-btn">&times;</span>
+    <div class="preview-layout">
 
-        <div class="preview-layout">
+      <div class="preview-left">
+        <img id="modalImage" class="preview-image" src="" draggable="false">
+      </div>
 
-            <!-- LEFT -->
-            <div class="preview-left">
+      <div class="preview-right">
+        <h1 id="modalTitle"></h1>
+        <h2 id="modalPrice"></h2>
+        <div id="modalTags" class="modal-tags"></div>
+        <div class="commission-detail" id="modalDescription"></div>
 
-                <img
-id="modalImage"
-class="preview-image"
-src="">
-
-            </div>
-
-            <!-- RIGHT -->
-<div class="preview-right">
-
-    <h1 id="modalTitle"></h1>
-
-    <h2 id="modalPrice"></h2>
-
-    <div id="modalTags" class="modal-tags"></div>
-    
-    <div
-        class="commission-detail"
-        id="modalDescription">
-    </div>
-
-    <div class="preview-button">
-
-        <button class="edit-btn">
-            EDIT
-        </button>
-
-        <button class="delete-btn">
-            <i class="fa-solid fa-trash"></i>
-        </button>
-
-    </div>
-
-</div>
-
-            </div>
-
+        <div class="preview-button">
+          <button class="edit-btn">EDIT</button>
+          <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
         </div>
+      </div>
 
     </div>
 
+  </div>
 </div>
 <!-- ================= EDIT MODAL ================= -->
 
