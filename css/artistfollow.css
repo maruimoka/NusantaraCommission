@@ -877,6 +877,69 @@ color:#777;
     margin-left:40px;
 }
 
+/* Card ikut ukuran gambar */
+.grid .card{
+    break-inside: avoid;
+    margin-bottom: 30px;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.grid .art-image{
+    width: 100%;
+    height: auto;          /* menimpa 220px / 320px lama */
+    line-height: 0;
+    overflow: hidden;
+}
+
+.grid .art-image img{
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.grid .card-content h3{
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+.grid .tag{
+    padding: 6px 16px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-right: 6px;
+}
+
+.tag.r18{
+    background: #ff3131;
+    color: white;
+}
+
+.empty-card{
+    column-span: all;      /* pesan kosong memenuhi lebar */
+    text-align: center;
+    padding: 40px;
+    color: #888;
+}
+
+/* Gambar di modal preview ikut rasio */
+.preview-image{
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(600px, 85vw);
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 25px;
+}
+
+.preview-right #modalPrice{ font-size: 24px; margin: 6px 0 16px; }
+.preview-right #modalTitle{ font-size: 28px; }
+
 .analytics{
     margin-left:15px;
 }
