@@ -465,7 +465,7 @@ window.addEventListener("click", function (e) {
 gallerySection.style.display = "none";
 
 commissionTab.onclick = function () {
-    commissionSection.style.display = "block";
+    commissionSection.style.display = "grid";
     gallerySection.style.display = "none";
     commissionTab.classList.add("active");
     galleryTab.classList.remove("active");
@@ -473,7 +473,7 @@ commissionTab.onclick = function () {
 
 galleryTab.onclick = function () {
     commissionSection.style.display = "none";
-    gallerySection.style.display = "block";
+    gallerySection.style.display = "grid";
     galleryTab.classList.add("active");
     commissionTab.classList.remove("active");
 };
