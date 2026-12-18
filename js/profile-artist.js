@@ -84,6 +84,13 @@ const postUploader = createMultiUploader({
     getMax: () => postCategory === "commission" ? 4 : 1
 });
 
+const editThumbs   = document.getElementById("editThumbs");
+const editDescLabel = document.getElementById("editDescLabel");
+const editFileHint  = document.getElementById("editFileHint");
+
+let editItems = [];      // isi: { url } untuk gambar lama, { file } untuk gambar baru
+let originalUrls = [];
+
 
 // =========================
 // LOAD PROFILE
@@ -693,161 +700,93 @@ const { error } = await supabaseClient
 
 editBtn.onclick = () => {
 
-    if(!selectedArtwork) return;
+    if (!selectedArtwork) return;
 
     previewModal.style.display = "none";
-
     editModal.style.display = "flex";
 
-    document.getElementById("editTitle").value =
-        selectedArtwork.title;
+    document.getElementById("editTitle").value = selectedArtwork.title;
+    document.getElementById("editDescription").value = selectedArtwork.description ?? "";
+    document.getElementById("editPrice").value = selectedArtwork.price ?? "";
+    document.getElementById("editMature").checked = !!selectedArtwork.is_mature;
 
-    document.getElementById("editDescription").value =
-        selectedArtwork.description;
+    originalUrls = getImages(selectedArtwork).filter(Boolean);
+    editItems = originalUrls.map(url => ({ url }));
 
-    document.getElementById("editPrice").value =
-        selectedArtwork.price ?? "";
-
-    imagePreview.src =
-        selectedArtwork.image_url;
-
-    imagePreview.style.display = "block";
-
-    uploadContent.style.display = "none";
-
-    if(selectedArtwork.category==="commission"){
-
-        commissionBtn.classList.add("active");
-        galleryBtn.classList.remove("active");
-
-        priceInput.style.display="block";
-        priceLabel.style.display="block";
-
-    }else{
-
-        galleryBtn.classList.add("active");
-        commissionBtn.classList.remove("active");
-
-        priceInput.style.display="none";
-        priceLabel.style.display="none";
-
-    }
-
-}
+    applyEditCategory(selectedArtwork.category);
+};
 
 saveEditBtn.onclick = async () => {
 
-    if(!selectedArtwork) return;
+    if (!selectedArtwork) return;
 
-    let imageUrl = selectedArtwork.image_url;
-
-    const file = imageInput.files[0];
-    console.log("File:", file);
-
-    if(file){
-
-        const ext = file.name.split(".").pop();
-
-        const path =
-            `${selectedArtwork.artist_id}/${Date.now()}.${ext}`;
-
-        const {error:uploadError} =
-        await supabaseClient.storage
-        .from("artworks")
-        .upload(path,file);
-
-        if(uploadError){
-
-            alert(uploadError.message);
-
-            return;
-
-        }
-        console.log(uploadError);
-        
-        const {data} =
-        supabaseClient.storage
-        .from("artworks")
-        .getPublicUrl(path);
-
-        imageUrl = data.publicUrl;
-        console.log(imageUrl);
+    if (!editItems.length) {
+        alert("Minimal harus ada 1 gambar");
+        return;
     }
 
-    const category =
-        commissionBtn.classList.contains("active")
+    saveEditBtn.disabled = true;
+
+    const category = commissionBtn.classList.contains("active")
         ? "commission"
         : "gallery";
 
-     console.log(selectedArtwork);
-    
-   const { data: updatedData, error } = await supabaseClient
-    .from("artwork")
-    .update({
-        title: document.getElementById("editTitle").value,
-        description: document.getElementById("editDescription").value,
-        price: category === "commission"
-            ? document.getElementById("editPrice").value
-            : null,
-        category,
-       image_url: imageUrl,
-image_urls: file
-    ? [imageUrl]
-    : (selectedArtwork.image_urls?.length ? selectedArtwork.image_urls : [imageUrl]),
-is_mature: document.getElementById("editMature").checked
-    })
-    .eq("id", selectedArtwork.id)
-    .select();
+    // upload hanya gambar baru, lalu susun ulang sesuai urutan
+    let urls;
+    try {
+        const newFiles = editItems.filter(it => it.file).map(it => it.file);
+        const newUrls  = newFiles.length
+            ? await uploadArtworkImages(newFiles, selectedArtwork.artist_id)
+            : [];
 
-    console.log("UPDATED:", updatedData);
-    console.log(error);
-    
-    if(error){
-
-        alert(error.message);
-
+        let k = 0;
+        urls = editItems.map(it => it.url ? it.url : newUrls[k++]);
+    } catch (err) {
+        alert(err.message);
+        saveEditBtn.disabled = false;
         return;
-
     }
 
-const { data: check } = await supabaseClient
-    .from("artwork")
-    .select("*")
-    .eq("id", selectedArtwork.id)
-    .single();
-    console.log("CHECK:", check);
-    
+    const { error } = await supabaseClient
+        .from("artwork")
+        .update({
+            title: document.getElementById("editTitle").value,
+            description: document.getElementById("editDescription").value,
+            price: category === "commission"
+                ? document.getElementById("editPrice").value
+                : null,
+            category,
+            image_url: urls[0],
+            image_urls: urls,
+            is_mature: document.getElementById("editMature").checked
+        })
+        .eq("id", selectedArtwork.id);
+
+    saveEditBtn.disabled = false;
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    // hapus dari storage gambar yang dibuang saat edit
+    const removed = originalUrls
+        .filter(u => !urls.includes(u))
+        .map(u => u.split("/object/public/artworks/")[1])
+        .filter(Boolean);
+
+    if (removed.length) {
+        const { error: rmError } = await supabaseClient.storage
+            .from("artworks").remove(removed);
+        if (rmError) console.log(rmError);
+    }
+
     showToast("✔ Artwork berhasil diupdate!");
 
-    editModal.style.display="none";
-
+    editModal.style.display = "none";
     reseteditForm();
-
     await loadArtwork();
-
-}
-
-imageInput.addEventListener("change",function(){
-
-    const file=this.files[0];
-
-    if(!file) return;
-
-    const reader=new FileReader();
-
-    reader.onload=function(e){
-
-        imagePreview.src=e.target.result;
-
-        imagePreview.style.display="block";
-
-        uploadContent.style.display="none";
-
-    }
-
-    reader.readAsDataURL(file);
-
-});
+};
 
 function reseteditForm() {
 
@@ -856,21 +795,14 @@ function reseteditForm() {
     document.getElementById("editPrice").value = "";
 
     imageInput.value = "";
+    editItems = [];
+    originalUrls = [];
+    renderEditThumbs();
 
-    imagePreview.src = "";
-    imagePreview.style.display = "none";
-
-    uploadContent.style.display = "flex";
-
-    commissionBtn.classList.add("active");
-    galleryBtn.classList.remove("active");
-
-    priceLabel.style.display = "block";
-    priceInput.style.display = "block";
+    applyEditCategory("commission");
 
     selectedArtwork = null;
-
-};
+}
 
 deleteBtn.onclick = async () => {
 
@@ -933,22 +865,66 @@ closeEdit.onclick = () => {
 
 };
 
-commissionBtn.onclick = () => {
+function editMax() {
+    return commissionBtn.classList.contains("active") ? 4 : 1;
+}
 
-    commissionBtn.classList.add("active");
-    galleryBtn.classList.remove("active");
+function renderEditThumbs() {
+    editThumbs.innerHTML = "";
 
-    priceInput.style.display = "block";
-    priceLabel.style.display = "block";
+    editItems.forEach((it, i) => {
+        if (!it.preview) it.preview = it.url || URL.createObjectURL(it.file);
 
-};
+        const box = document.createElement("div");
+        box.className = "thumb";
 
-galleryBtn.onclick = () => {
+        const img = document.createElement("img");
+        img.src = it.preview;
+        img.draggable = false;
 
-    galleryBtn.classList.add("active");
-    commissionBtn.classList.remove("active");
+        const x = document.createElement("button");
+        x.type = "button";
+        x.textContent = "×";
+        x.onclick = () => { editItems.splice(i, 1); renderEditThumbs(); };
 
-    priceInput.style.display = "none";
-    priceLabel.style.display = "none";
+        box.append(img, x);
+        editThumbs.appendChild(box);
+    });
+}
 
-};
+function applyEditCategory(category) {
+    const isCommission = category === "commission";
+
+    commissionBtn.classList.toggle("active", isCommission);
+    galleryBtn.classList.toggle("active", !isCommission);
+
+    priceInput.style.display = isCommission ? "block" : "none";
+    priceLabel.style.display = isCommission ? "block" : "none";
+
+    editDescLabel.textContent = isCommission ? "TnC Commission" : "Description";
+    editFileHint.textContent  = isCommission
+        ? "PNG, JPG, GIF • Max 4 files"
+        : "PNG, JPG, GIF • 1 file";
+
+    // gallery hanya 1 gambar
+    if (!isCommission && editItems.length > 1) {
+        editItems = editItems.slice(0, 1);
+    }
+    renderEditThumbs();
+}
+
+commissionBtn.onclick = () => applyEditCategory("commission");
+galleryBtn.onclick    = () => applyEditCategory("gallery");
+
+imageInput.multiple = true;
+imageInput.addEventListener("change", function () {
+    for (const f of this.files) {
+        if (editItems.length >= editMax()) {
+            alert("Maksimal " + editMax() + " gambar");
+            break;
+        }
+        if (f.type.startsWith("image/")) editItems.push({ file: f });
+    }
+    this.value = "";
+    renderEditThumbs();
+});
