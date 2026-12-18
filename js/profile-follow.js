@@ -24,6 +24,14 @@ const followersText = document.getElementById("followers");
 const previewModal = document.getElementById("previewModal");
 const closePreview = document.getElementById("closePreview");
 
+// Blokir klik kanan & drag pada gambar
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('.modal, .thumb')) e.preventDefault();
+});
+document.addEventListener('dragstart', e => {
+  if (e.target.tagName === 'IMG') e.preventDefault();
+});
+
 const followingText =
 document.getElementById("following");
 
