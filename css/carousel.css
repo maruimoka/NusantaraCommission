@@ -1,0 +1,78 @@
+.carousel{
+    position:relative;
+    width:100%;
+    min-height:140px;
+    overflow:hidden;
+    background:#eee;
+    line-height:0;
+}
+.carousel-track{
+    display:flex;
+    height:100%;
+    transition:transform .3s ease;
+}
+.carousel-slide{ flex:0 0 100%; height:100%; }
+.carousel-slide img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+    -webkit-user-select:none;
+    user-select:none;
+}
+.carousel .img-shield{ position:absolute; inset:0; z-index:2; }
+
+.carousel-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:3;
+    width:32px; height:32px;
+    border:none;
+    border-radius:50%;
+    background:rgba(0,0,0,.45);
+    color:#fff;
+    cursor:pointer;
+    line-height:32px;
+    font-size:14px;
+    opacity:0;
+    transition:.2s;
+}
+.carousel:hover .carousel-btn{ opacity:1; }
+.carousel-btn.prev{ left:8px; }
+.carousel-btn.next{ right:8px; }
+
+.carousel-dots{
+    position:absolute;
+    bottom:8px; left:0; right:0;
+    z-index:3;
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    pointer-events:none;
+}
+.carousel-dots span{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:rgba(255,255,255,.6);
+}
+.carousel-dots span.active{ background:#fff; }
+
+/* thumbnail di form upload */
+.thumbs{ display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
+.thumb{ position:relative; width:72px; height:72px; }
+.thumb img{ width:100%; height:100%; object-fit:cover; border-radius:10px; }
+.thumb button{
+    position:absolute; top:-6px; right:-6px;
+    width:20px; height:20px;
+    border:none; border-radius:50%;
+    background:#ff3131; color:#fff;
+    cursor:pointer; line-height:20px; font-size:14px;
+}
+
+/* slider di dalam modal preview */
+.modal-carousel .carousel{
+    width:min(560px, 85vw);
+    max-height:75vh;
+    border-radius:25px;
+}
