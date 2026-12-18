@@ -306,113 +306,51 @@ class="grid">
 
         <!-- TAB -->
         <div class="edit-tab">
-
-            <button
-                id="editCommissionTab"
-                class="active">
-
-                COMMISSION
-
-            </button>
-
-            <button
-                id="editGalleryTab">
-
-                GALLERY
-
-            </button>
-
+            <button id="editCommissionTab" class="active">COMMISSION</button>
+            <button id="editGalleryTab">GALLERY</button>
         </div>
 
         <!-- Upload -->
 
-        <div class="upload-box">
+     <div class="upload-box">
+            <input type="file" id="imageInput" accept="image/*" multiple hidden>
 
-    <input
-        type="file"
-        id="imageInput"
-        accept="image/*"
-        hidden>
-
-    <label
-        for="imageInput"
-        class="upload-label">
-
-        <!-- Preview -->
-        <img
-            id="imagePreview"
-            class="image-preview"
-            style="display:none;">
-
-        <!-- Upload Icon -->
-        <div id="uploadContent">
-
-            <i class="fa-regular fa-image"></i>
-
-            <h3>DROP YOUR FILE HERE!</h3>
-
-            <p>
-                High resolution photos (PNG, JPG)
-            </p>
-
+            <label for="imageInput" class="upload-label">
+                <div id="uploadContent">
+                    <i class="fa-regular fa-image"></i>
+                    <h3>ADD IMAGE</h3>
+                    <p id="editFileHint">PNG, JPG, GIF • Max 4 files</p>
+                </div>
+            </label>
         </div>
 
-    </label>
-
-</div>
+ <!-- Daftar gambar (di luar upload-box) -->
+        <div id="editThumbs" class="thumbs"></div>
 
         <!-- Title -->
-
         <label>Title</label>
+        <input type="text" id="editTitle" placeholder="Title">
 
-        <input
-            type="text"
-            id="editTitle"
-            placeholder="Title">
-
-        <!-- Description -->
-
-        <label>Description</label>
-
-        <textarea
-            id="editDescription"
-            placeholder="Description"></textarea>
+        <!-- Description / TnC -->
+        <label id="editDescLabel">TnC Commission</label>
+        <textarea id="editDescription" placeholder="Description"></textarea>
 
         <!-- Price -->
+        <label id="priceLabel">Price</label>
+        <input type="text" id="editPrice" placeholder="Price">
 
-        <label id="priceLabel">
+        <div class="mature-option">
+            <label class="mature-label">
+                <input type="checkbox" id="editMature">
+                <span>Mature Content (18+)</span>
+            </label>
 
-            Price
+            <small>
+                Check this if this artwork is intended for adults (18+).
+            </small>
+        </div>
 
-        </label>
-
-        <input
-            type="text"
-            id="editPrice"
-            placeholder="Price">
-
-<div class="mature-option">
-     <label class="mature-label">
-<input
-type="checkbox"
-id="editMature">
-
-  <span>Mature Content (18+)</span>
-
-</label>
-
-     <small>
-        Check this if this artwork is intended for adults (18+).
-    </small>
-</div>
-        
-        <button
-            id="saveEditBtn"
-            class="save-btn">
-
-            SAVE
-
-        </button>
+        <button id="saveEditBtn" class="save-btn">SAVE</button>
 
     </div>
 
