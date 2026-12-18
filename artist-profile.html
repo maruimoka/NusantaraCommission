@@ -97,44 +97,25 @@
 
             <!-- Upload -->
 
-            <div class="upload-box">
+        <div class="upload-box">
+    <input type="file" id="postImageInput" accept="image/*" multiple hidden>
 
-                <input
-                    type="file"
-                    id="postImageInput"
-                    accept="image/*"
-                    hidden>
+    <label for="postImageInput" class="upload-label">
+        <div id="postUploadContent">
+            <i class="fa-regular fa-image"></i>
+            <h3>DROP YOUR FILE HERE!</h3>
+            <p id="postFileHint">PNG, JPG, GIF • Max 4 files</p>
+        </div>
+    </label>
 
-               <label for="postImageInput" class="upload-label">
+    <div id="postThumbs" class="thumbs"></div>
+</div>
 
-    <div id="postUploadContent">
+<label>Title</label>
+<input type="text" id="postTitle">
 
-        <i class="fa-regular fa-image"></i>
-
-        <h3>DROP YOUR FILE HERE!</h3>
-
-        <p>High resolution photos (PNG, JPG, GIF)</p>
-
-    </div>
-
-    <img
-        id="postPreviewImage"
-        class="preview-upload-image"
-        style="display:none;">
-
-</label>
-            </div>
-
-            <label>Title</label>
-
-            <input
-                type="text"
-                id="postTitle">
-
-            <label>Description</label>
-
-            <textarea
-                id="postDescription"></textarea>
+<label id="postDescLabel">TnC Commission</label>
+<textarea id="postDescription" placeholder="Tulis syarat & ketentuan komisi..."></textarea>
 
             <label id="postPriceLabel">Price</label>
 
