@@ -594,6 +594,7 @@ postGalleryTab.onclick = () => {
     postFileHint.textContent = "PNG, JPG, GIF • 1 file";
 
     postUploader.trim(); 
+    };
 
 function resetPostForm(){
     document.getElementById("postForm").reset();
