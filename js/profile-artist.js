@@ -75,6 +75,15 @@ let currentProfile = null;
 let postCategory = "commission";
 let selectedArtwork = null;
 
+const postDescLabel = document.getElementById("postDescLabel");
+const postFileHint  = document.getElementById("postFileHint");
+
+const postUploader = createMultiUploader({
+    input: postImageInput,
+    thumbs: document.getElementById("postThumbs"),
+    getMax: () => postCategory === "commission" ? 4 : 1
+});
+
 
 // =========================
 // LOAD PROFILE
@@ -559,70 +568,38 @@ closePostModal.onclick = () => {
 
 }
 
-postImageInput.addEventListener("change", function(){
-
-    const file = this.files[0];
-
-    if(!file) return;
-
-    const reader = new FileReader();
-
-    reader.onload = function(e){
-
-        postPreviewImage.src = e.target.result;
-
-        postPreviewImage.style.display = "block";
-
-        postUploadContent.style.display = "none";
-
-    }
-
-    reader.readAsDataURL(file);
-
-});
-
 postCommissionTab.onclick = () => {
-
     postCategory = "commission";
-
     postCommissionTab.classList.add("active");
     postGalleryTab.classList.remove("active");
 
     postPrice.style.display = "block";
     postPriceLabel.style.display = "block";
 
-}
+    postDescLabel.textContent = "TnC Commission";
+    postDescription.placeholder = "Tulis syarat & ketentuan komisi...";
+    postFileHint.textContent = "PNG, JPG, GIF • Max 4 files";
+};
 
 postGalleryTab.onclick = () => {
-
     postCategory = "gallery";
-
     postGalleryTab.classList.add("active");
     postCommissionTab.classList.remove("active");
 
     postPrice.style.display = "none";
     postPriceLabel.style.display = "none";
 
-}
+    postDescLabel.textContent = "Description";
+    postDescription.placeholder = "Description";
+    postFileHint.textContent = "PNG, JPG, GIF • 1 file";
+
+    postUploader.trim(); 
 
 function resetPostForm(){
-
     document.getElementById("postForm").reset();
-
     postMature.checked = false;
-
-    postPreviewImage.style.display = "none";
-
-    postUploadContent.style.display = "flex";
-
-    postCategory = "commission";
-
-    postCommissionTab.classList.add("active");
-    postGalleryTab.classList.remove("active");
-
-    postPrice.style.display = "block";
-    postPriceLabel.style.display = "block";
-
+    postUploader.reset();
+    postCommissionTab.click();
 }
 
 function showToast(text){
@@ -654,90 +631,44 @@ savePostBtn.onclick = async () => {
         return;
 
     }
+const files = postUploader.getFiles();
 
-    const file = postImageInput.files[0];
-    console.log(file);
+if (!files.length) {
+    alert("Pilih gambar");
+    return;
+}
 
-    if (!file) {
+const { data: profile } = await supabaseClient
+    .from("artist_profiles")
+    .select("id")
+    .eq("user_id", user.id)
+    .single();
 
-        alert("Pilih gambar");
+if (!profile) {
+    alert("Artist Profile tidak ditemukan");
+    return;
+}
 
-        return;
-
-    }
-
-    // Cari artist_profile milik user
-    const { data: profile } = await supabaseClient
-        .from("artist_profiles")
-        .select("id")
-        .eq("user_id", user.id)
-        .single();
-
-    if (!profile) {
-
-        alert("Artist Profile tidak ditemukan");
-
-        return;
-
-    }
-
-    const fileExt = file.name.split(".").pop();
-
-    const filePath =
-        `${profile.id}/${Date.now()}.${fileExt}`;
-
-    // Upload Storage
-    const { error: uploadError } =
-        await supabaseClient.storage
-            .from("artworks")
-            .upload(filePath, file);
-
-    if (uploadError) {
-
-        alert(uploadError.message);
-
-        return;
-
-    }
-
-    const { data: publicUrlData } =
-        supabaseClient.storage
-            .from("artworks")
-            .getPublicUrl(filePath);
-
-    const imageUrl =
-        publicUrlData.publicUrl;
-    console.log({
-    artist_id: profile.id,
-    title: postTitle.value,
-    description: postDescription.value,
-    imageUrl,
-    price: postPrice.value,
-    category: postCategory
-});
+let urls;
+try {
+    urls = await uploadArtworkImages(files, profile.id);
+} catch (err) {
+    alert(err.message);
+    return;
+}
 
 const { error } = await supabaseClient
     .from("artwork")
-            .insert({
-
-                artist_id: profile.id,
-
-                title: postTitle.value,
-
-                description: postDescription.value,
-
-                price:
-                    postCategory === "commission"
-                        ? postPrice.value
-                        : null,
-
-                image_url: imageUrl,
-
-                category: postCategory,
-
-                 is_mature: postMature.checked
-
-            });
+    .insert({
+        artist_id: profile.id,
+        title: postTitle.value,
+        description: postDescription.value,
+        price: postCategory === "commission" ? postPrice.value : null,
+        image_url: urls[0],        // sampul
+        image_urls: urls,          // semua gambar
+        category: postCategory,
+        is_mature: postMature.checked
+    });
 
     if (error) {
 
