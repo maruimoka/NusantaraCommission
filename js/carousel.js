@@ -18,10 +18,11 @@ function buildCarousel(urls, alt = "") {
         img.draggable = false;
 
         // tinggi box mengikuti rasio gambar pertama
-        if (i === 0) {
-            img.onload = () => {
-                wrap.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
-            };
+       if (i === 0) {
+    img.onload = () => {
+        wrap.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight;
+        wrap.style.setProperty("--ratio", img.naturalWidth / img.naturalHeight);
+    };
         }
         slide.appendChild(img);
         track.appendChild(slide);
