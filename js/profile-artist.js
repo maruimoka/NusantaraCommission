@@ -352,25 +352,14 @@ function renderCards(data, container, type) {
 
     container.innerHTML = "";
 
-    // Kotak tambah komisi (hanya di tab commission)
-    if (type === "COMMISSION") {
-        const add = document.createElement("button");
-        add.type = "button";
-        add.className = "add-commission";
-        add.textContent = "+ Add commission";
-        add.onclick = () => {
-            postCommissionTab.click();
-            postModal.style.display = "flex";
-        };
-        container.appendChild(add);
-    } else if (!data.length) {
+    if (!data.length) {
         container.innerHTML = `
             <div class="empty-card">
                 <h3>No ${type} Yet</h3>
             </div>`;
         return;
     }
-
+    
      data.forEach(item => {
 
         const card = document.createElement("div");
