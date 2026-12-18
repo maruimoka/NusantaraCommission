@@ -141,35 +141,21 @@
 
 
 .profile-tab{
-
-    display:flex;
-
-    gap:25px;
-
-    margin:35px 0;
-
+    width: 90%;
+    margin: 24px auto;
+    display: flex;
+    gap: 14px;
 }
 
 .profile-tab button{
-
-    width:240px;
-
-    height:60px;
-
-    border:none;
-
-    border-radius:40px;
-
-    background:#F5F5F5;
-
-    font-size:22px;
-
-    font-weight:700;
-
-    cursor:pointer;
-
-    transition:.25s;
-
+    width: 180px;
+    height: 44px;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #f1f1f1;
 }
 
 .profile-tab button:hover{
@@ -179,19 +165,8 @@
 }
 
 .profile-tab button.active{
-
-    background:#F15B5B;
-
-    color:white;
-
-}
-
-.profile-tab button.active{
-
-    background:#F15B5B;
-
-    color:white;
-
+    background: #ff4444;
+    color: #fff;
 }
 
 .card-container{
@@ -211,11 +186,13 @@
 
 
 .grid{
-    display: block;
+    display: grid;
     width: 90%;
     margin: 0 auto 40px;
-    column-width: 280px;
-    column-gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+    justify-content: space-between;   /* sebar dari ujung ke ujung */
+    gap: 30px;
+    align-items: start;               /* tinggi card ikut gambar masing-masing */
 }
 
 .card{
@@ -871,9 +848,8 @@ color:#777;
 
 /* Card ikut ukuran gambar */
 .grid .card{
-    break-inside: avoid;
-    margin-bottom: 30px;
-    background: white;
+    margin-bottom: 0;                 /* jarak sudah diatur gap */
+    background: #fff;
     border-radius: 18px;
     overflow: hidden;
     cursor: pointer;
@@ -938,7 +914,7 @@ color:#777;
 
 
 #previewModal .modal-content{
-    width: fit-content;
+    width: min(1000px, 95vw) !important;
     max-width: 95vw;
     max-height: 92vh;
     overflow-y: auto;
@@ -950,22 +926,53 @@ color:#777;
     gap: 35px;
     align-items: flex-start;
 }
-#previewModal .preview-left{ flex: 0 0 auto; }
-#previewModal .preview-image{
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: min(600px, 85vw);
-    max-height: 75vh;
-    object-fit: contain;
+#previewModal .preview-left{
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto !important;
+    max-width: none !important;
+    display: flex;
+    justify-content: center;
+}
+
+#previewModal .modal-carousel{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* gambar tidak boleh lebih lebar dari kolomnya */
+#previewModal .modal-carousel .carousel{
+    flex: 0 0 auto;
+    width: min(100%, calc(70vh * var(--ratio, 1))) !important;
+    max-width: 100%;
     border-radius: 25px;
 }
+#previewModal .modal-carousel .carousel-btn{ opacity: 1; }
+
 #previewModal .preview-right{
     flex: 0 0 340px;
     min-width: 0;
     display: flex;
     flex-direction: column;
 }
+
+#previewModal .desc-box{
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 14px 16px;
+    background: #f7f7f7;
+    border: 1px solid #e3e3e3;
+    border-radius: 16px;
+    margin-bottom: 8px;
+}
+#previewModal .desc-box h3{ font-size: 16px; margin-bottom: 8px; }
+#previewModal .commission-detail{
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
 #previewModal .preview-button{
     display: flex;
     align-items: center;
