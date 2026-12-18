@@ -352,7 +352,18 @@ function renderCards(data, container, type) {
 
     container.innerHTML = "";
 
-    if (!data.length) {
+    // Kotak tambah komisi (hanya di tab commission)
+    if (type === "COMMISSION") {
+        const add = document.createElement("button");
+        add.type = "button";
+        add.className = "add-commission";
+        add.textContent = "+ Add commission";
+        add.onclick = () => {
+            postCommissionTab.click();
+            postModal.style.display = "flex";
+        };
+        container.appendChild(add);
+    } else if (!data.length) {
         container.innerHTML = `
             <div class="empty-card">
                 <h3>No ${type} Yet</h3>
@@ -360,17 +371,13 @@ function renderCards(data, container, type) {
         return;
     }
 
-    data.forEach(item => {
+     data.forEach(item => {
 
         const card = document.createElement("div");
         card.className = "card";
 
         card.innerHTML = `
-            <div class="art-image">
-                <img src="${item.image_url}"
-                     alt="${esc(item.title)}"
-                     draggable="false">
-            </div>
+            <div class="art-image"></div>
 
             <div class="card-content">
                 <span class="tag ${item.category}">
@@ -378,7 +385,7 @@ function renderCards(data, container, type) {
                 </span>
                 ${item.is_mature ? '<span class="tag r18">R18</span>' : ''}
 
-                <h3>${esc(item.title)}</h3>
+                <h3></h3>
 
                 ${item.category === "commission"
                     ? `<p class="price">Rp ${Number(item.price).toLocaleString("id-ID")}</p>`
@@ -386,10 +393,15 @@ function renderCards(data, container, type) {
             </div>
         `;
 
+        card.querySelector("h3").textContent = item.title;
+        card.querySelector(".art-image")
+            .appendChild(buildCarousel(getImages(item), item.title));
+
         card.onclick = () => openPreview(item);
         container.appendChild(card);
     });
 }
+
 
 // =========================
 // PREVIEW MODAL
@@ -399,10 +411,9 @@ function openPreview(item){
 
     selectedArtwork = item;
 
-    const img = document.getElementById("modalImage");
-    img.style.visibility = "hidden";
-    img.onload = () => { img.style.visibility = "visible"; };
-    img.src = item.image_url;
+    // Slider gambar
+    document.getElementById("modalCarousel")
+        .replaceChildren(buildCarousel(getImages(item), item.title));
 
     document.getElementById("modalTitle").textContent = item.title;
 
@@ -426,11 +437,13 @@ function openPreview(item){
         tags.innerHTML += `<span class="tag r18">R18</span>`;
     }
 
-    // Deskripsi: sembunyikan kalau kosong
-    const descEl = document.getElementById("modalDescription");
+    // Label: TnC untuk komisi, Description untuk gallery
+    document.getElementById("descTitle").textContent =
+        item.category === "commission" ? "TnC Commission" : "Description";
+
     const desc = (item.description || "").trim();
-    descEl.style.display = desc ? "block" : "none";
-    descEl.textContent = desc;
+    document.getElementById("descBox").style.display = desc ? "block" : "none";
+    document.getElementById("modalDescription").textContent = desc;
 
     document.getElementById("editMature").checked = !!item.is_mature;
 
@@ -788,8 +801,11 @@ saveEditBtn.onclick = async () => {
             ? document.getElementById("editPrice").value
             : null,
         category,
-        image_url: imageUrl,
-        is_mature: document.getElementById("editMature").checked
+       image_url: imageUrl,
+image_urls: file
+    ? [imageUrl]
+    : (selectedArtwork.image_urls?.length ? selectedArtwork.image_urls : [imageUrl]),
+is_mature: document.getElementById("editMature").checked
     })
     .eq("id", selectedArtwork.id)
     .select();
@@ -881,21 +897,19 @@ deleteBtn.onclick = async () => {
     // Hapus gambar dari Storage
     // ==========================
 
-    if (selectedArtwork.image_url) {
+  const paths = (selectedArtwork.image_urls?.length
+        ? selectedArtwork.image_urls
+        : [selectedArtwork.image_url])
+    .map(u => u.split("/object/public/artworks/")[1])
+    .filter(Boolean);
 
-        const imagePath = selectedArtwork.image_url
-            .split("/object/public/artworks/")[1];
+if (paths.length) {
+    const { error: storageError } = await supabaseClient.storage
+        .from("artworks")
+        .remove(paths);
 
-        const { error: storageError } =
-            await supabaseClient.storage
-                .from("artworks")
-                .remove([imagePath]);
-
-        if (storageError) {
-            console.log(storageError);
-        }
-
-    }
+    if (storageError) console.log(storageError);
+}
 
     // ==========================
     // Hapus data di Database
